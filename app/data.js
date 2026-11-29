@@ -1,0 +1,158 @@
+// NestLedger seed data: the Marlow household, a family of four in Columbus, Ohio.
+// Every figure below is a concrete, hand-written demo figure for November 2026
+// (with October and September for month-to-month comparison). The site stores
+// edits in localStorage; "Reset demo data" restores exactly these figures.
+
+window.NESTLEDGER_SEED = {
+  household: {
+    name: "The Marlow Household",
+    members: ["Elena Marlow", "Marcus Marlow", "June Marlow (11)", "Theo Marlow (8)"],
+    currency: "USD",
+    month: "2026-11",
+    earliestMonth: "2026-09",
+  },
+
+  incomeSources: [
+    { id: "inc-elena", label: "Elena — teaching salary", monthly: 4850 },
+    { id: "inc-marcus", label: "Marcus — warehouse supervisor", monthly: 4200 },
+    { id: "inc-side", label: "Marcus — weekend woodworking", monthly: 640 },
+  ],
+
+  // Monthly spending plan per category. "limit" is the plan; the site compares
+  // it with what the household actually spent.
+  budgets: [
+    { category: "Housing", limit: 1850 },
+    { category: "Groceries", limit: 880 },
+    { category: "Transport", limit: 420 },
+    { category: "Utilities", limit: 310 },
+    { category: "Dining out", limit: 260 },
+    { category: "Entertainment", limit: 180 },
+    { category: "Health", limit: 220 },
+    { category: "Kids", limit: 350 },
+    { category: "Pets", limit: 100 },
+    { category: "Clothing", limit: 120 },
+    { category: "Savings", limit: 1200 },
+    { category: "Misc", limit: 150 },
+  ],
+
+  bills: [
+    { id: "bill-rent", name: "Rent — Maple Grove Apartments", amount: 1850, dueDay: 1, autopay: true, note: "Due the 1st of every month" },
+    { id: "bill-electric", name: "Electric — City Power", amount: 132, dueDay: 12, autopay: true, note: "November usage, metered" },
+    { id: "bill-water", name: "Water & sewer — City Water", amount: 68, dueDay: 15, autopay: false, note: "Quarterly meter reading in Dec" },
+    { id: "bill-internet", name: "Internet — Fiber 500", amount: 79, dueDay: 8, autopay: true, note: "500 Mbps, no data cap" },
+    { id: "bill-phone", name: "Phones — two lines, unlimited", amount: 112, dueDay: 20, autopay: true, note: "Elena + Marcus" },
+    { id: "bill-insurance", name: "Car insurance — two cars", amount: 148, dueDay: 25, autopay: false, note: "6-month policy, paid monthly" },
+    { id: "bill-gym", name: "Gym — Riverside Fitness", amount: 45, dueDay: 5, autopay: true, note: "Family plan" },
+    { id: "bill-streaming", name: "Streaming — movies & music", amount: 16, dueDay: 18, autopay: true, note: "One bundle, two services" },
+    { id: "bill-homeins", name: "Renter's insurance", amount: 96, dueDay: 28, autopay: false, note: "Annual policy, monthly instalments" },
+    { id: "bill-music", name: "June's piano lessons", amount: 120, dueDay: 10, autopay: false, note: "Four lessons a month" },
+  ],
+
+  // Which bills are already paid in November 2026. Earlier months count as paid.
+  billsPaidNov: ["bill-rent", "bill-electric", "bill-water", "bill-internet", "bill-gym", "bill-streaming", "bill-music"],
+
+  goals: [
+    { id: "goal-emergency", name: "Emergency fund", target: 10000, saved: 6000, note: "Six months of essentials, for peace of mind" },
+    { id: "goal-holiday", name: "Summer holiday — Lake Michigan", target: 2400, saved: 1450, note: "Cabin for a week in July 2027" },
+    { id: "goal-car", name: "Replace the old sedan", target: 8000, saved: 3800, note: "The 2012 Civic is on its last legs" },
+    { id: "goal-kitchen", name: "Kitchen refresh", target: 5000, saved: 900, note: "New counters and a proper pantry" },
+  ],
+
+  // Six-month history for the Reports view (income, spending, savings).
+  monthlyHistory: [
+    { month: "2026-06", income: 9540, spent: 5780, saved: 1200 },
+    { month: "2026-07", income: 9610, spent: 6420, saved: 1200 },
+    { month: "2026-08", income: 9690, spent: 5960, saved: 1200 },
+    { month: "2026-09", income: 9690, spent: 4442.35, saved: 1200 },
+    { month: "2026-10", income: 9690, spent: 4485.65, saved: 1200 },
+    { month: "2026-11", income: 9690, spent: 5462.3, saved: 1200 },
+  ],
+
+  // Transactions. id, date (YYYY-MM-DD), description, category, amount (USD).
+  // Positive amounts are money out; income rows carry type "income".
+  transactions: [
+    // ---- November 2026 ----
+    { id: "t-n01", date: "2026-11-01", description: "Rent — Maple Grove Apartments", category: "Housing", amount: 1850 },
+    { id: "t-n02", date: "2026-11-01", description: "Elena — teaching salary (1 of 2)", category: "Income", amount: 2425, type: "income" },
+    { id: "t-n03", date: "2026-11-02", description: "GreenMart — weekly groceries", category: "Groceries", amount: 148.62 },
+    { id: "t-n04", date: "2026-11-02", description: "Marcus — warehouse supervisor pay", category: "Income", amount: 2100, type: "income" },
+    { id: "t-n05", date: "2026-11-03", description: "Shell — petrol, Civic", category: "Transport", amount: 42.18 },
+    { id: "t-n06", date: "2026-11-04", description: "Theo's school lunch account top-up", category: "Kids", amount: 40 },
+    { id: "t-n07", date: "2026-11-05", description: "Gym — Riverside Fitness", category: "Health", amount: 45 },
+    { id: "t-n08", date: "2026-11-06", description: "Pizza night — Tony's Pizzeria", category: "Dining out", amount: 38.5 },
+    { id: "t-n09", date: "2026-11-07", description: "GreenMart — weekly groceries", category: "Groceries", amount: 132.4 },
+    { id: "t-n10", date: "2026-11-08", description: "Internet — Fiber 500", category: "Utilities", amount: 79 },
+    { id: "t-n11", date: "2026-11-09", description: "Kids' haircuts — Snip & Clip", category: "Kids", amount: 36 },
+    { id: "t-n12", date: "2026-11-10", description: "June's piano lessons", category: "Kids", amount: 120 },
+    { id: "t-n13", date: "2026-11-11", description: "Vet check-up — Biscuit the dog", category: "Pets", amount: 58 },
+    { id: "t-n14", date: "2026-11-12", description: "Electric — City Power", category: "Utilities", amount: 132 },
+    { id: "t-n15", date: "2026-11-13", description: "GreenMart — weekly groceries", category: "Groceries", amount: 161.87 },
+    { id: "t-n16", date: "2026-11-14", description: "Marcus — woodworking, oak stool order", category: "Income", amount: 320, type: "income" },
+    { id: "t-n17", date: "2026-11-15", description: "Water & sewer — City Water", category: "Utilities", amount: 68 },
+    { id: "t-n18", date: "2026-11-15", description: "Cinema — family film, 4 tickets", category: "Entertainment", amount: 52 },
+    { id: "t-n19", date: "2026-11-16", description: "Marcus — warehouse supervisor pay", category: "Income", amount: 2100, type: "income" },
+    { id: "t-n20", date: "2026-11-16", description: "Shell — petrol, CR-V", category: "Transport", amount: 47.9 },
+    { id: "t-n21", date: "2026-11-17", description: "Pharmacy — Theo's inhaler refill", category: "Health", amount: 24.6 },
+    { id: "t-n22", date: "2026-11-18", description: "Streaming — movies & music", category: "Entertainment", amount: 16 },
+    { id: "t-n23", date: "2026-11-19", description: "GreenMart — weekly groceries", category: "Groceries", amount: 139.25 },
+    { id: "t-n24", date: "2026-11-20", description: "Phones — two lines, unlimited", category: "Utilities", amount: 112 },
+    { id: "t-n25", date: "2026-11-20", description: "Takeaway — Thai Garden", category: "Dining out", amount: 44.75 },
+    { id: "t-n26", date: "2026-11-21", description: "June's winter coat — Target", category: "Clothing", amount: 64.99 },
+    { id: "t-n27", date: "2026-11-22", description: "Pet food & treats — Petco", category: "Pets", amount: 32.4 },
+    { id: "t-n28", date: "2026-11-23", description: "Elena — teaching salary (2 of 2)", category: "Income", amount: 2425, type: "income" },
+    { id: "t-n29", date: "2026-11-23", description: "GreenMart — Thanksgiving shop", category: "Groceries", amount: 186.3 },
+    { id: "t-n30", date: "2026-11-24", description: "Bus passes — June & Theo, December", category: "Transport", amount: 48 },
+    { id: "t-n31", date: "2026-11-24", description: "Marcus — woodworking, cutting boards", category: "Income", amount: 320, type: "income" },
+    { id: "t-n32", date: "2026-11-25", description: "Thanksgiving dinner — turkey & sides", category: "Groceries", amount: 92.15 },
+    { id: "t-n33", date: "2026-11-25", description: "Car insurance — two cars", category: "Transport", amount: 148 },
+    { id: "t-n34", date: "2026-11-26", description: "Board games — family game night", category: "Entertainment", amount: 34.99 },
+    { id: "t-n35", date: "2026-11-26", description: "Dentist — Elena's check-up", category: "Health", amount: 85 },
+    { id: "t-n36", date: "2026-11-27", description: "Black Friday — Theo's trainers", category: "Clothing", amount: 52.5 },
+    { id: "t-n37", date: "2026-11-27", description: "Coffee & pastries — Maple Bakery", category: "Dining out", amount: 21.4 },
+    { id: "t-n38", date: "2026-11-28", description: "Renter's insurance", category: "Misc", amount: 96 },
+    { id: "t-n39", date: "2026-11-28", description: "Library fines & book sale", category: "Misc", amount: 12.5 },
+    { id: "t-n40", date: "2026-11-28", description: "Transfer to emergency fund", category: "Savings", amount: 1200 },
+    // ---- October 2026 ----
+    { id: "t-o01", date: "2026-10-01", description: "Rent — Maple Grove Apartments", category: "Housing", amount: 1850 },
+    { id: "t-o02", date: "2026-10-01", description: "Elena — teaching salary (1 of 2)", category: "Income", amount: 2425, type: "income" },
+    { id: "t-o03", date: "2026-10-03", description: "GreenMart — weekly groceries", category: "Groceries", amount: 152.1 },
+    { id: "t-o04", date: "2026-10-05", description: "Shell — petrol, Civic", category: "Transport", amount: 44.6 },
+    { id: "t-o05", date: "2026-10-08", description: "Electric — City Power", category: "Utilities", amount: 121 },
+    { id: "t-o06", date: "2026-10-10", description: "GreenMart — weekly groceries", category: "Groceries", amount: 141.75 },
+    { id: "t-o07", date: "2026-10-12", description: "June's piano lessons", category: "Kids", amount: 120 },
+    { id: "t-o08", date: "2026-10-14", description: "Halloween costumes — June & Theo", category: "Kids", amount: 78.4 },
+    { id: "t-o09", date: "2026-10-16", description: "Marcus — warehouse supervisor pay", category: "Income", amount: 4200, type: "income" },
+    { id: "t-o10", date: "2026-10-17", description: "GreenMart — weekly groceries", category: "Groceries", amount: 158.9 },
+    { id: "t-o11", date: "2026-10-18", description: "Takeaway — Thai Garden", category: "Dining out", amount: 41.2 },
+    { id: "t-o12", date: "2026-10-20", description: "Phones — two lines, unlimited", category: "Utilities", amount: 112 },
+    { id: "t-o13", date: "2026-10-21", description: "Dentist — Theo's check-up", category: "Health", amount: 65 },
+    { id: "t-o14", date: "2026-10-23", description: "Elena — teaching salary (2 of 2)", category: "Income", amount: 2425, type: "income" },
+    { id: "t-o15", date: "2026-10-24", description: "GreenMart — weekly groceries", category: "Groceries", amount: 147.3 },
+    { id: "t-o16", date: "2026-10-25", description: "Car insurance — two cars", category: "Transport", amount: 148 },
+    { id: "t-o17", date: "2026-10-26", description: "Marcus — woodworking, bookshelf", category: "Income", amount: 640, type: "income" },
+    { id: "t-o18", date: "2026-10-28", description: "Cinema — family film, 4 tickets", category: "Entertainment", amount: 48 },
+    { id: "t-o19", date: "2026-10-29", description: "Pet food & treats — Petco", category: "Pets", amount: 29.8 },
+    { id: "t-o20", date: "2026-10-30", description: "Transfer to emergency fund", category: "Savings", amount: 1200 },
+    { id: "t-o21", date: "2026-10-31", description: "Pumpkin carving kit & sweets", category: "Misc", amount: 27.6 },
+    // ---- September 2026 ----
+    { id: "t-s01", date: "2026-09-01", description: "Rent — Maple Grove Apartments", category: "Housing", amount: 1850 },
+    { id: "t-s02", date: "2026-09-01", description: "Elena — teaching salary (1 of 2)", category: "Income", amount: 2425, type: "income" },
+    { id: "t-s03", date: "2026-09-04", description: "GreenMart — weekly groceries", category: "Groceries", amount: 144.2 },
+    { id: "t-s04", date: "2026-09-06", description: "School supplies — June & Theo", category: "Kids", amount: 96.35 },
+    { id: "t-s05", date: "2026-09-08", description: "Electric — City Power", category: "Utilities", amount: 118 },
+    { id: "t-s06", date: "2026-09-11", description: "GreenMart — weekly groceries", category: "Groceries", amount: 139.8 },
+    { id: "t-s07", date: "2026-09-13", description: "June's piano lessons", category: "Kids", amount: 120 },
+    { id: "t-s08", date: "2026-09-15", description: "Marcus — warehouse supervisor pay", category: "Income", amount: 4200, type: "income" },
+    { id: "t-s09", date: "2026-09-17", description: "Shell — petrol, CR-V", category: "Transport", amount: 46.3 },
+    { id: "t-s10", date: "2026-09-18", description: "GreenMart — weekly groceries", category: "Groceries", amount: 151.6 },
+    { id: "t-s11", date: "2026-09-20", description: "Phones — two lines, unlimited", category: "Utilities", amount: 112 },
+    { id: "t-s12", date: "2026-09-22", description: "Elena — teaching salary (2 of 2)", category: "Income", amount: 2425, type: "income" },
+    { id: "t-s13", date: "2026-09-24", description: "Takeaway — Tony's Pizzeria", category: "Dining out", amount: 36.9 },
+    { id: "t-s14", date: "2026-09-25", description: "GreenMart — weekly groceries", category: "Groceries", amount: 146.45 },
+    { id: "t-s15", date: "2026-09-26", description: "Car insurance — two cars", category: "Transport", amount: 148 },
+    { id: "t-s16", date: "2026-09-27", description: "Marcus — woodworking, side tables", category: "Income", amount: 640, type: "income" },
+    { id: "t-s17", date: "2026-09-28", description: "Vet — Biscuit's vaccinations", category: "Pets", amount: 74 },
+    { id: "t-s18", date: "2026-09-29", description: "Transfer to emergency fund", category: "Savings", amount: 1200 },
+    { id: "t-s19", date: "2026-09-30", description: "Theo's new school shoes", category: "Clothing", amount: 58.75 },
+  ],
+};
